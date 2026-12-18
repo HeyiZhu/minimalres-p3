@@ -136,14 +136,14 @@ string Steenrod_Op::output_resolution(std::iostream &gens_file, int length){
 	
 	result += "\n";
 	
-	std::vector<std::vector<int>> dims(maxDeg, std::vector<int>(length));
+	std::vector<std::vector<int>> dims(maxDeg+1, std::vector<int>(length));
 	
 	for(int i=0; i<length; ++i)
 		for(auto d: gens[i].generators.degree)
 			dims[d-i][i]++;
 	
 	for(int i=length-1; i>=0; --i){
-		for(int j=0; j<(int)maxDeg; ++j)
+		for(int j=0; j<=maxDeg; ++j)
 			result += std::to_string(dims[j][i]) + "\t";
 		result += "\n";
 	}

@@ -8,7 +8,7 @@
 //the type of the numerators
 typedef mpz_class num_type;
 
-//an p-rational number has a numerator and a valuation serving as the power of the denominator
+// A p-rational number is numerator * p^valuation.
 typedef struct {
 	num_type numerator;
 	int16_t valuation;
@@ -58,8 +58,9 @@ public:
 	uint64_t int_part(Qp);
 };
   
-//spectialize to p=3
+//specialize to p=3
 class Q3_Op : virtual public Qp_Op{
+public:
     int prime();
 };
 
@@ -69,7 +70,7 @@ public:
 	void save(Qp const &x, std::iostream& writer);
 };
 
-//Q3 operations with integral IO
+//Q3 operations with Eva-compatible integral IO
 class Q3_int : virtual public Qp_int, virtual public Q3_Op{
 public:
 	string output(Qp x);

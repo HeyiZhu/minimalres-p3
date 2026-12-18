@@ -2,10 +2,16 @@
 #include"BP.h"
 #include"matrices_mem.h"
 #include<cstring>
+#include<iostream>
+#include"p3_cli.h"
 
 int main(int argc, char** argv){
-	//set the maximal degree
-	int max_degree = std::atoi(argv[1]);
+	if(argc != 2){
+		std::cerr << "usage: BPtab MAX_DEGREE\n";
+		return 2;
+	}
+	try{
+	int max_degree = p3_integer(argv[1], "MAX_DEGREE (internal t)", 511);
 	//initialize the monomial index
 	monomial_index mon_index(max_degree);
 	//set the maximal generator
@@ -43,4 +49,10 @@ int main(int argc, char** argv){
 	//construct the tables for the complete structure maps
 	std::fstream ouput(filename + "Ls", std::ios::out);
 	BP_oper.make_tables(max_var, filename + "R2L_gen", filename + "delta_gen", filename + "etaL", filename + "R2L", filename + "delta", ouput);
+	return 0;
+	}
+	catch(const std::exception& error){
+		std::cerr << "BPtab: " << error.what() << "\n";
+		return 1;
+	}
 }

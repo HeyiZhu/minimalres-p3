@@ -87,7 +87,7 @@ public:
 	//change from polynomial notation to vector notation
 	vectors<matrix_index, BP> algebroid2vector(BPBP&&,int);
     
-	//change from vector to polynoimial notation
+	// Unimplemented: throws. The current resolution path does not use it.
 	BPBP vector2algebroid(const vectors<matrix_index, BP>&);
     
 	//the co-multiplication

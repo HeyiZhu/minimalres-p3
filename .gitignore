@@ -2,4 +2,10 @@
 .Rhistory
 __pycache__/
 build-p3/
+/__cmake_systeminformation/
 run-p3-*/
+/references/
+
+# Local calculations, reports, and scratch data. Keep reviewable examples in docs/.
+/output/
+/tmp/

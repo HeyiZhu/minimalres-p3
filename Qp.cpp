@@ -3,6 +3,31 @@
 #include<iostream>
 #include<sstream>
 #include<fstream>
+#include<limits>
+#include<stdexcept>
+
+namespace {
+
+constexpr uint64_t q3_modulus = UINT64_C(12157665459056928801); // 3^40
+constexpr uint64_t q3_half_modulus = q3_modulus / 2;
+
+const num_type& q3_modulus_big(){
+	static const num_type value("12157665459056928801");
+	return value;
+}
+
+uint64_t export_uint64(const num_type& value){
+	if(value < 0 || mpz_sizeinbase(value.get_mpz_t(),2) > 64)
+		throw std::overflow_error("integer does not fit in uint64_t");
+	uint64_t result = 0;
+	size_t words_written = 0;
+	mpz_export(&result, &words_written, -1, sizeof(result), 0, 0, value.get_mpz_t());
+	if(words_written > 1)
+		throw std::overflow_error("integer does not fit in uint64_t");
+	return result;
+}
+
+} // namespace
 
 //the i-th power of p
 num_type Qp_Op::power_p(unsigned i){
@@ -15,8 +40,11 @@ num_type Qp_Op::power_p(unsigned i){
 //i-th power of p
 int Qp_Op::power_p_int(unsigned i){
 	int res = 1;
-	for(unsigned k=0;k<i;++k)
+	for(unsigned k=0;k<i;++k){
+		if(res > std::numeric_limits<int>::max()/prime())
+			throw std::overflow_error("power of p does not fit in int");
 		res = res*prime();
+	}
 	return res;
 }
 
@@ -103,9 +131,10 @@ bool Qp_Op::invertible(Qp const &x){
 	return !isZero(x); }
 
 //the inverse operation is not needed in this project
-Qp Qp_Op::inverse(Qp const &x)
-{ 
-	std::cerr << "not implemented!"; abort(); }
+Qp Qp_Op::inverse(Qp const &)
+{
+	throw std::logic_error("Qp_Op::inverse is not implemented");
+}
 
 //IO operations
 void Qp_Op::save(Qp const &x, std::iostream& writer){
@@ -114,6 +143,8 @@ void Qp_Op::save(Qp const &x, std::iostream& writer){
 	//write the valuation
 	writer.write((char*)&x.valuation,2);
 	//write the numerator
+	if(vr.size() > static_cast<size_t>(std::numeric_limits<int16_t>::max()))
+		throw std::overflow_error("serialized Qp numerator is too large");
 	int16_t l = vr.size();
 	writer.write((char*)&l,2);
 	writer.write((char*)vr.data(),l);
@@ -125,10 +156,16 @@ Qp Qp_Op::load(std::iostream& reader){
 	//read the valuation
 	reader.read((char*)&result.valuation,2);
 	//read the numerator
-	int16_t l;
+	int16_t l = 0;
 	reader.read((char*)&l,2);
+	if(!reader)
+		throw std::runtime_error("failed to read serialized Qp header");
+	if(l <= 0)
+		throw std::runtime_error("invalid serialized Qp numerator length");
 	std::vector<unsigned char> vr(l);
 	reader.read((char*)vr.data(),l);
+	if(!reader)
+		throw std::runtime_error("failed to read serialized Qp numerator");
 	//transform the numerator
 	result.numerator = load_vector(vr);
 	return result;
@@ -144,22 +181,19 @@ Qp Qp_Op::construct(int num, int16_t val){
 
 //transform an element into an interger
 uint64_t Qp_Op::int_part(Qp x){
+	simplify(x);
 	if(x.valuation<0){
-		std::cout << output(x);
-		std::cerr << "not integral!";
-		abort();
+		throw std::domain_error("Q3 residue conversion requires an integral value");
 	}
 	num_type ip = x.numerator * power_p(x.valuation);
-	//the maximal number for an 64-bit unsigned integer
-	static const num_type t64 = 12157665459056928801U; // 3^40
-	//truncate the lower part
-	ip = ip % t64;
-	if(ip<0) ip+=t64;
+	// Reduce to the canonical residue in [0,3^40).
+	ip %= q3_modulus_big();
+	if(ip<0) ip += q3_modulus_big();
 	
-	return (uint64_t) ip.get_ui();
+	return export_uint64(ip);
 }
 
-//transform the numerator to a char*
+//transform the numerator to a sign byte followed by little-endian magnitude
 std::vector<unsigned char> Qp_Op::save2vector(num_type x){
 	std::vector<unsigned char> result;
 	if(x==0){
@@ -168,15 +202,17 @@ std::vector<unsigned char> Qp_Op::save2vector(num_type x){
 	}
 	
 	//save the sign
-	if(x>0)
+	if(x>0){
 		result.push_back(1);
-	else
+	}
+	else{
 		result.push_back(2);
+		x = -x;
+	}
 	
 	//save the 256-adic expression
 	while(x!=0){
-		num_type ns = x%256;
-		result.push_back((unsigned char) ns.get_ui());
+		result.push_back(static_cast<unsigned char>(mpz_fdiv_ui(x.get_mpz_t(),256)));
 		x/=256;
 	}
 	
@@ -185,6 +221,16 @@ std::vector<unsigned char> Qp_Op::save2vector(num_type x){
 
 //transform a char* into the numerator
 num_type Qp_Op::load_vector(std::vector<unsigned char> const &rv){
+	if(rv.empty() || rv[0] > 2)
+		throw std::runtime_error("invalid serialized Qp sign byte");
+	if(rv[0] == 0){
+		if(rv.size() != 1)
+			throw std::runtime_error("invalid serialized zero Qp numerator");
+		return 0;
+	}
+	if(rv.size() < 2 || rv.back() == 0)
+		throw std::runtime_error("invalid serialized Qp magnitude");
+
 	num_type res=0;
 	
 	num_type vl = 1;
@@ -200,11 +246,13 @@ num_type Qp_Op::load_vector(std::vector<unsigned char> const &rv){
 }
 
 void Qp_int::save(Qp const &x, std::iostream& writer){
-	uint64_t w = this->int_part(x);
-	writer.write((char*)&w, 8);
+	const uint64_t residue = this->int_part(x);
+	writer.write(reinterpret_cast<const char*>(&residue), sizeof(residue));
 }
 
 string Q3_int::output(Qp x){
-	uint64_t w = this->int_part(x);
-	return std::to_string((int)w);
+	const uint64_t residue = this->int_part(x);
+	if(residue <= q3_half_modulus)
+		return std::to_string(residue);
+	return "-" + std::to_string(q3_modulus-residue);
 }

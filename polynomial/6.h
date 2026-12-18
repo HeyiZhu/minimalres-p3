@@ -30,6 +30,8 @@ bool PolyOp<exponent_type,base_ring>::invertible(const poly<exponent_type,base_r
 //compute the inverse of an invertible element
 template<typename exponent_type, typename base_ring>
 poly<exponent_type,base_ring> PolyOp<exponent_type,base_ring>::inverse(poly<exponent_type,base_ring> const &x){ 
+	if(!invertible(x))
+		throw std::domain_error("polynomial pivot is not an invertible constant");
 	return constant(this->ringOper->inverse(x.dataArray[0].coeficient)); }
 	
 //construction a monomial

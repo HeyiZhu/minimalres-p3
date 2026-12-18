@@ -58,7 +58,7 @@ void primitive_data::direct_summed(const primitive_data& y){
 }
 
 //make data of primitive from a cofree comodule
-primitive_data primitive_data::primitive_maker(cofree_comodule<BPBP,int> &F, monomial_index* mon_ind){
+primitive_data primitive_data::primitive_maker(const cofree_comodule<BPBP,int> &F, monomial_index* mon_ind){
 	primitive_data result;
 	for(int i=0; i<(int)F.generators.rank; ++i)
 		result.direct_summed(make_primitives(F.generators.degree[i], i, F.position_of_gens[i], mon_ind));

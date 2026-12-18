@@ -1,12 +1,13 @@
 //BP_init.cpp
 #include"BP_init.h"
+#include<stdexcept>
 
 //initialize a generic comodule
 BPComodInit::BPComodInit(string filename) : BPCoMod_generic(&coaction_matrix), coaction_matrix(filename){
 }
 
 //the constructor
-BPInit::BPInit(int max_deg, int res_length, string etaL_data, string delta_data, string R2L_data, string dirname) : BP_oper(max_deg, &Z3_oper, &etaL_matrix, &delta_matrix, &R2L_matrix), F3Mod_opers(&Z3_oper.F3_opers), etaL_matrix(dirname + "etaL_matrix"), R2L_matrix(dirname + "R2L_matrix"), delta_matrix(dirname + "delta_matrix"), indj(dirname + "indj"), qut(dirname + "qut"), new_map(dirname + "new_map"), mm(dirname + "mm_matrix"), comod(dirname + "comodule_matrix"), multp(&BP_oper){
+BPInit::BPInit(int max_deg, int res_length, string etaL_data, string R2L_data, string delta_data, string dirname) : BP_oper(max_deg, &Z3_oper, &etaL_matrix, &delta_matrix, &R2L_matrix), F3Mod_opers(&Z3_oper.F3_opers), etaL_matrix(dirname + "etaL_matrix"), R2L_matrix(dirname + "R2L_matrix"), delta_matrix(dirname + "delta_matrix"), indj(dirname + "indj"), qut(dirname + "qut"), new_map(dirname + "new_map"), mm(dirname + "mm_matrix"), comod(dirname + "comodule_matrix"), multp(&BP_oper){
 	max_degree = max_deg;
 	resolution_length = res_length;
 	director = dirname;
@@ -17,7 +18,7 @@ BPInit::BPInit(int max_deg, int res_length, string etaL_data, string delta_data,
 	matrix<Z3>::moduleOper = &BP_oper.Z3Mod_opers;
 
 	//initialize the structure data
-	BP_oper.initialize(etaL_data, delta_data, R2L_data);
+	BP_oper.initialize(etaL_data, R2L_data, delta_data);
 	
 	//initialize the comod to a trivial one with one generator at degree 0
 	BP_oper.set_to_trivial(comod,0);
@@ -81,16 +82,22 @@ void BPInit::loadResolutionTables(string table_data){
 //load the data for generators
 void BPInit::load_gens(string gens_data){
 	std::fstream genfile(gens_data, std::ios::in | std::ios::binary);
-	std::cout << genfile.is_open() << std::flush;
-	int32_t sz;
-	genfile.read((char*)&sz, 4);
+	if(!genfile.is_open())
+		throw std::runtime_error("failed to open BP/I generator data: " + gens_data);
+	int32_t sz = 0;
+	if(!genfile.read((char*)&sz, 4) || sz < 0)
+		throw std::runtime_error("invalid BP/I generator data header: " + gens_data);
+	if(sz < resolution_length + 2)
+		throw std::runtime_error("mr_st must be run with resolution length at least mr_BP length + 1");
 	gens.resize(sz);
 	for(int i=0; i<sz; ++i){
-		int32_t ss;
-		genfile.read((char*)&ss, 4);
+		int32_t ss = 0;
+		if(!genfile.read((char*)&ss, 4) || ss < 0)
+			throw std::runtime_error("truncated BP/I generator data: " + gens_data);
 		gens[i].resize(ss);
 		for(int j=0; j<ss; ++j)
-			genfile.read((char*)&gens[i][j], 4);
+			if(!genfile.read((char*)&gens[i][j], 4))
+				throw std::runtime_error("truncated BP/I generator data: " + gens_data);
 	}
 }
 

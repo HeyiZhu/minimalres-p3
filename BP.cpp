@@ -2,6 +2,7 @@
 #include"BP.h"
 #include"mon_index.h"
 #include<ios>
+#include<stdexcept>
 
 //constructor
 BP_Op::BP_Op(int maxdeg, Z3_Op *Z3_op, matrix<BP> *etaL_mat, matrix<BPBP> *delta_mat, matrix<BP> *R2L_mat) :
@@ -30,7 +31,9 @@ BPBPBP_Op::BPBPBP_Op(BPBP_Op *BPBP_op) : ModuleOp<exponent,BPBP>(BPBP_op), Polyn
 void BP_Op::load_etaL(string filename){  
 	std::cout << "loading etaL table from " << filename << "...\n" << std::flush;
 	std::fstream reader(filename, std::ios::in | std::ios::binary);
+	if(!reader) throw std::runtime_error("missing etaL table: " + filename);
 	etaL_table->load(reader, mon_index.number_of_all_mons()); 
+	if(!reader) throw std::runtime_error("truncated etaL table: " + filename);
 	std::cout << "etaL data loaded\n" << std::flush;
 }
 
@@ -38,7 +41,9 @@ void BP_Op::load_etaL(string filename){
 void BP_Op::load_R2L(string filename){   
 	std::cout << "loading R2L table...\n" << std::flush;
 	std::fstream reader(filename, std::ios::in | std::ios::binary);
+	if(!reader) throw std::runtime_error("missing R2L table: " + filename);
 	R2L_table->load(reader, mon_index.number_of_all_mons());
+	if(!reader) throw std::runtime_error("truncated R2L table: " + filename);
 	std::cout << "R2L data loaded\n" << std::flush;
 }
 
@@ -46,7 +51,9 @@ void BP_Op::load_R2L(string filename){
 void BP_Op::load_delta(string filename){    
 	std::cout << "loading delta table...\n" << std::flush;
 	std::fstream reader(filename, std::ios::in | std::ios::binary);
+	if(!reader) throw std::runtime_error("missing delta table: " + filename);
 	delta_table->load(reader, mon_index.number_of_all_mons());
+	if(!reader) throw std::runtime_error("truncated delta table: " + filename);
 	std::cout << "delta data loaded\n" << std::flush;
 }
 
@@ -92,9 +99,8 @@ BPBP BP_Op::R2L(const BPBP &x){
 }
 
 //change back
-BPBP BP_Op::vector2algebroid(const vectors<matrix_index, BP>&x){
-    std::cerr << "not implemented!" ;
-    return BPBP_opers.zero();
+BPBP BP_Op::vector2algebroid(const vectors<matrix_index, BP>&){
+    throw std::logic_error("BP vector2algebroid is unimplemented; do not use it for a BP lift");
 }
     
 //the coaction

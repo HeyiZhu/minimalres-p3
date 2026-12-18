@@ -1,3 +1,5 @@
+#include <stdexcept>
+
 //resolution with a model
 template<typename ring, typename algebroid>
 template<typename degree_type, typename table_type>
@@ -39,6 +41,10 @@ cofree_comodule<algebroid,degree_type> Hopf_Algebroid<ring,algebroid>::resolvor_
 template<typename ring, typename algebroid>
 template<typename degree_type, typename table_type>
 void Hopf_Algebroid<ring,algebroid>::pre_resolution_modeled( comodule_generic<algebroid,degree_type>& resolved, string filename_maps, string filename_generators, int resolution_length, string filename_table, curtis_table<table_type> *table, std::vector<std::vector<int>> &gens,std::function<vectors<matrix_index,ring>(vectors<matrix_index,table_type> const&)> transformer, matrix<ring> *inj, matrix<ring> *qut, matrix<ring> *indj, matrix<ring> *new_map, string back_up_file_name, int res_start){
+	if(resolution_length < 0)
+		throw std::invalid_argument("resolution length must be nonnegative");
+	if(gens.size() < static_cast<std::size_t>(resolution_length + 2))
+		throw std::runtime_error("the BP/I resolution must be computed at least one filtration farther than the BP resolution");
 	maps_file_name = filename_maps;
 	
 	//open the files for the generators and maps
@@ -48,7 +54,7 @@ void Hopf_Algebroid<ring,algebroid>::pre_resolution_modeled( comodule_generic<al
 	std::fstream table_file(filename_table, std::ios::in |std::fstream::binary);
 	
 	if(!table_file.is_open())
-		std::cerr << "fail to open" << filename_table;
+		throw std::runtime_error("failed to open BP/I Curtis table data: " + filename_table);
 	
 	int32_t M_rank;
 	//load the partial resolution
@@ -69,13 +75,15 @@ void Hopf_Algebroid<ring,algebroid>::pre_resolution_modeled( comodule_generic<al
 	for(int i=0; i<=resolution_length; ++i) {
 		inj->clear();
 		qut->clear();
-		
+
 		//open the file for the maps
 		std::fstream maps_file(filename_maps + std::to_string(i), std::ios::out | std::fstream::binary);
 		
 		//do resolution
 		std::cout << "ready to resolve" << i << "/" << resolution_length << "\n" << std::flush;
 		table->load(table_file);
+		if(!table_file)
+			throw std::runtime_error("truncated BP/I Curtis table data: " + filename_table);
  //		std::cout << table->output() << std::flush;
 		auto F = resolvor_modeled(resolved, inj, qut, indj, new_map, table, &gens[i], &gens[i+1],transformer, maps_file);
 		

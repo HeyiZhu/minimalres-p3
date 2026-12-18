@@ -74,7 +74,7 @@ public:
 	void load_gens(string gens_data);
 	
 	//the constructor
-	BPInit(int max_deg, int resolution_length, string etaL_data, string delta_data, string R2L_data, string dirname);
+	BPInit(int max_deg, int resolution_length, string etaL_data, string R2L_data, string delta_data, string dirname);
 	
 	//do resolutions
 	void resolve();

@@ -44,7 +44,7 @@ public:
 	void direct_summed(const primitive_data&);
 	
 	//make the data of primitives from a cofree comodule
-	static primitive_data primitive_maker(cofree_comodule<BPBP,int> &, monomial_index*);
+	static primitive_data primitive_maker(const cofree_comodule<BPBP,int> &, monomial_index*);
 
 	vectors<matrix_index, Z3> expand(const vectors<matrix_index,BP>&) const;
 	
