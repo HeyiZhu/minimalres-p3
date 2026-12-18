@@ -63,6 +63,7 @@ Use chart IDs from the same run when comparing coefficients.
 
 ## Where to go next
 
+- [Open the degree-186 chart example](docs/e5-60/README.md) for a closer look at the last digit of `e5_60_0` in stem 55.
 - [Mathematics and code, from the complex to the CSV](docs/BP3_YONEDA_PIPELINE.md)
   ([LaTeX source](docs/BP3_YONEDA_PIPELINE.tex)) explains the lift, signs, examples and precision.
 - [Build and command reference](LOCAL_BUILD.md) covers [other bounds](LOCAL_BUILD.md#bounded-primitive-complex-reports-and-charts)

@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="548" viewBox="0 0 1000 548" role="img" aria-labelledby="title desc">
+<title id="title">3-local sphere ANSS E₂ near stem 55</title>
+<desc id="desc">The order-three summands at (stem, filtration) (55, 5) and (54, 6) both have internal degree 60. Each dot is an additive generator.</desc>
+<rect width="1000" height="548" rx="12" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="39" y="40" font-size="25" fill="#173655" font-weight="700" text-anchor="start">3-local sphere ANSS E₂</text>
+<text x="39" y="67" font-size="16" fill="#46617A" font-weight="400" text-anchor="start">Additive generators near stem 55</text>
+<circle cx="550" cy="49" r="6" fill="#46617A" stroke="none" stroke-width="0"/>
+<text x="565" y="55" font-size="16" fill="#46617A" font-weight="600" text-anchor="start">Other summands</text>
+<circle cx="740" cy="49" r="6" fill="#006D67" stroke="none" stroke-width="0"/>
+<text x="755" y="55" font-size="16" fill="#006D67" font-weight="600" text-anchor="start">g</text>
+<circle cx="818" cy="49" r="6" fill="#B65315" stroke="none" stroke-width="0"/>
+<text x="833" y="55" font-size="16" fill="#B65315" font-weight="600" text-anchor="start">[T]</text>
+<text x="964" y="55" font-size="15" fill="#46617A" font-weight="400" text-anchor="end">Both at t = 60</text>
+<rect x="62" y="77" width="910" height="410" rx="6" fill="#F8FAFC"/>
+<text transform="translate(22,288) rotate(-90)" font-size="16" font-weight="600" fill="#173655" text-anchor="middle">Filtration s</text>
+<path stroke="#DFE7EE" d="M85 77V487"/>
+<text x="85" y="511" font-size="15" fill="#46617A" font-weight="400" text-anchor="middle">46</text>
+<path stroke="#DFE7EE" d="M133 77V487"/>
+<text x="133" y="511" font-size="15" fill="#46617A" font-weight="400" text-anchor="middle">47</text>
+<path stroke="#DFE7EE" d="M181 77V487"/>
+<text x="181" y="511" font-size="15" fill="#46617A" font-weight="400" text-anchor="middle">48</text>
+<path stroke="#DFE7EE" d="M229 77V487"/>
+<text x="229" y="511" font-size="15" fill="#46617A" font-weight="400" text-anchor="middle">49</text>
+<path stroke="#DFE7EE" d="M277 77V487"/>
+<text x="277" y="511" font-size="15" fill="#46617A" font-weight="400" text-anchor="middle">50</text>
+<path stroke="#DFE7EE" d="M325 77V487"/>
+<text x="325" y="511" font-size="15" fill="#46617A" font-weight="400" text-anchor="middle">51</text>
+<path stroke="#DFE7EE" d="M373 77V487"/>
+<text x="373" y="511" font-size="15" fill="#46617A" font-weight="400" text-anchor="middle">52</text>
+<path stroke="#DFE7EE" d="M421 77V487"/>
+<text x="421" y="511" font-size="15" fill="#46617A" font-weight="400" text-anchor="middle">53</text>
+<path stroke="#DFE7EE" d="M469 77V487"/>
+<text x="469" y="511" font-size="15" fill="#B65315" font-weight="700" text-anchor="middle">54</text>
+<path stroke="#DFE7EE" d="M517 77V487"/>
+<text x="517" y="511" font-size="15" fill="#006D67" font-weight="700" text-anchor="middle">55</text>
+<path stroke="#DFE7EE" d="M565 77V487"/>
+<text x="565" y="511" font-size="15" fill="#46617A" font-weight="400" text-anchor="middle">56</text>
+<path stroke="#DFE7EE" d="M613 77V487"/>
+<text x="613" y="511" font-size="15" fill="#46617A" font-weight="400" text-anchor="middle">57</text>
+<path stroke="#DFE7EE" d="M661 77V487"/>
+<text x="661" y="511" font-size="15" fill="#46617A" font-weight="400" text-anchor="middle">58</text>
+<path stroke="#DFE7EE" d="M709 77V487"/>
+<text x="709" y="511" font-size="15" fill="#46617A" font-weight="400" text-anchor="middle">59</text>
+<path stroke="#DFE7EE" d="M757 77V487"/>
+<text x="757" y="511" font-size="15" fill="#46617A" font-weight="400" text-anchor="middle">60</text>
+<path stroke="#DFE7EE" d="M805 77V487"/>
+<text x="805" y="511" font-size="15" fill="#46617A" font-weight="400" text-anchor="middle">61</text>
+<path stroke="#DFE7EE" d="M853 77V487"/>
+<text x="853" y="511" font-size="15" fill="#46617A" font-weight="400" text-anchor="middle">62</text>
+<path stroke="#DFE7EE" d="M901 77V487"/>
+<text x="901" y="511" font-size="15" fill="#46617A" font-weight="400" text-anchor="middle">63</text>
+<path stroke="#DFE7EE" d="M949 77V487"/>
+<text x="949" y="511" font-size="15" fill="#46617A" font-weight="400" text-anchor="middle">64</text>
+<path stroke="#DFE7EE" d="M62 468H972"/>
+<text x="51" y="473" font-size="15" fill="#46617A" font-weight="400" text-anchor="end">1</text>
+<path stroke="#DFE7EE" d="M62 426H972"/>
+<text x="51" y="431" font-size="15" fill="#46617A" font-weight="400" text-anchor="end">2</text>
+<path stroke="#DFE7EE" d="M62 384H972"/>
+<text x="51" y="389" font-size="15" fill="#46617A" font-weight="400" text-anchor="end">3</text>
+<path stroke="#DFE7EE" d="M62 342H972"/>
+<text x="51" y="347" font-size="15" fill="#46617A" font-weight="400" text-anchor="end">4</text>
+<path stroke="#DFE7EE" d="M62 300H972"/>
+<text x="51" y="305" font-size="15" fill="#006D67" font-weight="700" text-anchor="end">5</text>
+<path stroke="#DFE7EE" d="M62 258H972"/>
+<text x="51" y="263" font-size="15" fill="#B65315" font-weight="700" text-anchor="end">6</text>
+<path stroke="#DFE7EE" d="M62 216H972"/>
+<text x="51" y="221" font-size="15" fill="#46617A" font-weight="400" text-anchor="end">7</text>
+<path stroke="#DFE7EE" d="M62 174H972"/>
+<text x="51" y="179" font-size="15" fill="#46617A" font-weight="400" text-anchor="end">8</text>
+<path stroke="#DFE7EE" d="M62 132H972"/>
+<text x="51" y="137" font-size="15" fill="#46617A" font-weight="400" text-anchor="end">9</text>
+<path stroke="#DFE7EE" d="M62 90H972"/>
+<text x="51" y="95" font-size="15" fill="#46617A" font-weight="400" text-anchor="end">10</text>
+<text x="517" y="537" font-size="16" fill="#173655" font-weight="600" text-anchor="middle">Stem t − s</text>
+<g><title>e1_48_0 · stem 47, filtration 1, order 9</title>
+<circle cx="133" cy="468" r="6" fill="#46617A" stroke="none" stroke-width="0"/>
+</g>
+<g><title>e1_52_0 · stem 51, filtration 1, order 3</title>
+<circle cx="325" cy="468" r="6" fill="#46617A" stroke="none" stroke-width="0"/>
+</g>
+<g><title>e1_56_0 · stem 55, filtration 1, order 3</title>
+<circle cx="517" cy="468" r="6" fill="#46617A" stroke="none" stroke-width="0"/>
+</g>
+<g><title>e1_60_0 · stem 59, filtration 1, order 9</title>
+<circle cx="709" cy="468" r="6" fill="#46617A" stroke="none" stroke-width="0"/>
+</g>
+<g><title>e1_64_0 · stem 63, filtration 1, order 3</title>
+<circle cx="901" cy="468" r="6" fill="#46617A" stroke="none" stroke-width="0"/>
+</g>
+<g><title>e2_60_0 · stem 58, filtration 2, order 3</title>
+<circle cx="661" cy="426" r="6" fill="#46617A" stroke="none" stroke-width="0"/>
+</g>
+<g><title>e3_60_0 · stem 57, filtration 3, order 3</title>
+<circle cx="613" cy="384" r="6" fill="#46617A" stroke="none" stroke-width="0"/>
+</g>
+<g><title>e3_64_0 · stem 61, filtration 3, order 3</title>
+<circle cx="805" cy="384" r="6" fill="#46617A" stroke="none" stroke-width="0"/>
+</g>
+<g><title>e4_56_0 · stem 52, filtration 4, order 3</title>
+<circle cx="373" cy="342" r="6" fill="#46617A" stroke="none" stroke-width="0"/>
+</g>
+<g><title>e4_64_0 · stem 60, filtration 4, order 3</title>
+<circle cx="757" cy="342" r="6" fill="#46617A" stroke="none" stroke-width="0"/>
+</g>
+<g><title>e5_52_0 · stem 47, filtration 5, order 3</title>
+<circle cx="133" cy="300" r="6" fill="#46617A" stroke="none" stroke-width="0"/>
+</g>
+<g><title>e5_60_0 · stem 55, filtration 5, order 3</title>
+<circle cx="517" cy="300" r="14" fill="white" stroke="#006D67" stroke-width="2"/>
+<circle cx="517" cy="300" r="9" fill="#006D67" stroke="none" stroke-width="0"/>
+<rect x="538" y="285" width="142" height="30" fill="white" rx="5"/>
+<text x="609" y="306" font-size="18" fill="#006D67" font-weight="700" text-anchor="middle">g   e5_60_0</text>
+</g>
+<g><title>e6_52_0 · stem 46, filtration 6, order 3</title>
+<circle cx="85" cy="258" r="6" fill="#46617A" stroke="none" stroke-width="0"/>
+</g>
+<g><title>e6_60_0 · stem 54, filtration 6, order 3</title>
+<circle cx="469" cy="258" r="14" fill="white" stroke="#B65315" stroke-width="2"/>
+<circle cx="469" cy="258" r="9" fill="#B65315" stroke="none" stroke-width="0"/>
+<rect x="306" y="243" width="142" height="30" fill="white" rx="5"/>
+<text x="377" y="264" font-size="18" fill="#B65315" font-weight="700" text-anchor="middle">[T]   e6_60_0</text>
+</g>
+<g><title>e6_68_0 · stem 62, filtration 6, order 3</title>
+<circle cx="853" cy="258" r="6" fill="#46617A" stroke="none" stroke-width="0"/>
+</g>
+<g><title>e7_56_0 · stem 49, filtration 7, order 3</title>
+<circle cx="229" cy="216" r="6" fill="#46617A" stroke="none" stroke-width="0"/>
+</g>
+<g><title>e7_64_0 · stem 57, filtration 7, order 3</title>
+<circle cx="613" cy="216" r="6" fill="#46617A" stroke="none" stroke-width="0"/>
+</g>
+<g><title>e8_64_0 · stem 56, filtration 8, order 3</title>
+<circle cx="565" cy="174" r="6" fill="#46617A" stroke="none" stroke-width="0"/>
+</g>
+<g><title>e8_72_0 · stem 64, filtration 8, order 3</title>
+<circle cx="949" cy="174" r="6" fill="#46617A" stroke="none" stroke-width="0"/>
+</g>
+<g><title>e9_68_0 · stem 59, filtration 9, order 3</title>
+<circle cx="709" cy="132" r="6" fill="#46617A" stroke="none" stroke-width="0"/>
+</g>
+<g><title>e10_60_0 · stem 50, filtration 10, order 3</title>
+<circle cx="277" cy="90" r="6" fill="#46617A" stroke="none" stroke-width="0"/>
+</g>
+</g></svg>
